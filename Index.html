@@ -1,0 +1,1237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raelya Cafe | Cafe & Patisserie</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fffaf4;
+    color: #38251f;
+}
+
+section {
+    padding: 75px 7%;
+}
+
+header {
+    background: #38251f;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    color: #e6bd91;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #e6bd91;
+}
+
+.cart-link {
+    background: #bd8b61;
+    padding: 9px 14px;
+    border-radius: 25px;
+}
+
+.hero {
+    min-height: 590px;
+    background:
+    linear-gradient(rgba(35,22,18,.55),rgba(35,22,18,.65)),
+    url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    color: #f0c99f;
+}
+
+.hero p {
+    margin: 18px 0 30px;
+    letter-spacing: 1px;
+}
+
+.btn {
+    display: inline-block;
+    background: #bd8b61;
+    color: white;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 30px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #8c5e3e;
+    transform: translateY(-3px);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    color: #57372a;
+}
+
+.section-title p {
+    color: #987761;
+    margin-top: 10px;
+}
+
+.about {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    line-height: 2;
+    color: #806b5d;
+}
+
+.menu-section {
+    background: #f5ebe0;
+}
+
+.category-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    text-align: center;
+    margin: 50px 0 25px;
+    color: #68452f;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.menu-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #00000012;
+    transition: .3s;
+}
+
+.menu-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px #00000020;
+}
+
+.menu-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+}
+
+.card-content p {
+    color: #8c7769;
+    font-size: 13px;
+    margin: 9px 0;
+    min-height: 40px;
+}
+
+.price {
+    color: #a36d43;
+    font-size: 19px;
+    font-weight: 700;
+    display: block;
+    margin: 12px 0;
+}
+
+.order-btn {
+    width: 100%;
+    background: #503328;
+    color: white;
+    border: none;
+    padding: 11px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.order-btn:hover {
+    background: #bd8b61;
+}
+
+/* CART */
+
+#cart {
+    background: #fffaf4;
+}
+
+.cart-container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #00000012;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item h3 {
+    font-size: 16px;
+}
+
+.cart-item p {
+    font-size: 13px;
+    color: #987761;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity button {
+    background: #503328;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.remove {
+    background: #b54b4b;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.cart-total {
+    text-align: right;
+    margin-top: 25px;
+}
+
+.cart-total h3 {
+    color: #68452f;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 30px;
+    color: #987761;
+}
+
+/* CHECKOUT */
+
+#checkout-form {
+    display: none;
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 30px;
+    background: #f5ebe0;
+    border-radius: 16px;
+}
+
+#checkout-form h2 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#checkout-form input,
+#checkout-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #d8c3ae;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+}
+
+#checkout-form textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+#checkout-form button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* ORDER CONFIRMATION */
+
+#success {
+    display: none;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 35px;
+    text-align: center;
+    background: #f0e4d6;
+    border-radius: 16px;
+}
+
+#success h2 {
+    color: #547642;
+    margin-bottom: 15px;
+}
+
+#success p {
+    margin: 12px 0;
+    line-height: 1.8;
+}
+
+.whatsapp-btn {
+    display: inline-block;
+    background: #218c54;
+    color: white;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    margin: 15px 0;
+}
+
+.whatsapp-btn:hover {
+    background: #176c3f;
+}
+
+.note {
+    font-size: 12px;
+    color: #806b5d;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+    background: #38251f;
+    color: white;
+}
+
+.contact h2 {
+    font-family: 'Playfair Display', serif;
+    color: #e6bd91;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.contact p {
+    margin: 12px;
+}
+
+.contact a {
+    color: #e6bd91;
+    text-decoration: none;
+}
+
+footer {
+    background: #241814;
+    text-align: center;
+    padding: 22px;
+    color: #c8ad99;
+    font-size: 13px;
+}
+
+@media(max-width: 900px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+}
+
+@media(max-width: 550px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+    .cart-container {
+        padding: 15px;
+    }
+
+    section {
+        padding: 55px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <div class="logo">Raelya Cafe.</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#cakes">Cakes</a>
+        <a href="#coffee">Coffee</a>
+        <a href="#menu">Menu</a>
+        <a href="#cart" class="cart-link">
+            Cart 🛒 (<span id="cart-count">0</span>)
+        </a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+    <div>
+        <h1>Welcome to Raelya</h1>
+        <p>Where Every Bite Feels Like Happiness</p>
+        <a href="#cakes" class="btn">Explore Our Menu</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <div class="section-title">
+        <h2>About Our Cafe</h2>
+        <p>A Little Place Full of Love & Flavour</p>
+    </div>
+
+    <div class="about">
+        <p>
+            Welcome to Raelya Cafe, a beautiful place where
+            delicious food meets unforgettable moments.
+            Enjoy freshly baked cakes, premium coffee,
+            refreshing mocktails and delicious meals.
+            We believe every moment deserves something special.
+        </p>
+    </div>
+</section>
+
+<!-- CAKES -->
+
+<section class="menu-section" id="cakes">
+    <div class="section-title">
+        <h2>Our Special Cakes 🎂</h2>
+        <p>Freshly Baked With Love</p>
+    </div>
+    <div class="menu-grid" id="cake-products"></div>
+</section>
+
+<!-- COFFEE -->
+
+<section id="coffee">
+    <div class="section-title">
+        <h2>Premium Coffee ☕</h2>
+        <p>Fresh Coffee, Fresh Mood</p>
+    </div>
+    <div class="menu-grid" id="coffee-products"></div>
+</section>
+
+<!-- FULL MENU -->
+
+<section class="menu-section" id="menu">
+    <div class="section-title">
+        <h2>Explore Our Full Menu</h2>
+        <p>Something Delicious For Everyone</p>
+    </div>
+
+    <h3 class="category-title">🍹 Mocktails & Refreshers</h3>
+    <div class="menu-grid" id="drink-products"></div>
+
+    <h3 class="category-title">🍟 Starters</h3>
+    <div class="menu-grid" id="starter-products"></div>
+
+    <h3 class="category-title">🍕 Main Course</h3>
+    <div class="menu-grid" id="main-products"></div>
+
+    <h3 class="category-title">🍰 Desserts & Waffles</h3>
+    <div class="menu-grid" id="dessert-products"></div>
+</section>
+
+<!-- CART -->
+
+<section id="cart">
+    <div class="section-title">
+        <h2>My Shopping Cart 🛒</h2>
+        <p>Your Delicious Choices</p>
+    </div>
+
+    <div class="cart-container">
+        <div id="cart-items">
+            <p class="empty-cart">Your cart is empty!</p>
+        </div>
+
+        <div class="cart-total">
+            <h3>
+                Total Bill: Rs.
+                <span id="total">0</span>
+            </h3>
+            <button class="btn" onclick="checkout()">
+                Place Order
+            </button>
+        </div>
+    </div>
+
+    <!-- CUSTOMER DETAILS -->
+
+    <div id="checkout-form">
+        <h2>Complete Your Order</h2>
+
+        <form onsubmit="placeOrder(event)">
+
+            <input
+                type="text"
+                id="customer"
+                placeholder="Your Full Name"
+                maxlength="70"
+                required
+            >
+
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Customer Phone Number"
+                pattern="[0-9+ -]{7,20}"
+                required
+            >
+
+            <textarea
+                id="address"
+                placeholder="Your Complete Delivery Address"
+                maxlength="300"
+                required
+            ></textarea>
+
+            <button type="submit" class="btn">
+                Confirm Order on WhatsApp
+            </button>
+
+        </form>
+    </div>
+
+    <!-- ORDER STATUS -->
+
+    <div id="success">
+        <h2>🎉 Your Order Is Ready!</h2>
+
+        <p id="customer-message"></p>
+
+        <h3 id="order-number"></h3>
+
+        <p id="order-details"></p>
+
+        <p>
+            Your order details are ready.
+            Press the WhatsApp button below and then press
+            Send in WhatsApp to deliver your order to Raelya Cafe.
+        </p>
+
+        <a
+            href="#"
+            target="_blank"
+            rel="noopener"
+            id="whatsapp-order"
+            class="whatsapp-btn"
+        >
+            <span>Send Order on WhatsApp</span>
+        </a>
+
+        <p class="note">
+            Your order is not received by the cafe until you send
+            the WhatsApp message.
+        </p>
+
+        <br>
+
+        <button class="btn" onclick="newOrder()">
+            Continue Shopping
+        </button>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <h2>Visit Raelya Cafe</h2>
+
+    <p>Good Food • Great Coffee • Beautiful Moments</p>
+
+    <br>
+
+    <p>📍 Add Your Cafe Address Here</p>
+
+    <p>
+        📞
+        <a href="tel:03163594588">03163594588</a>
+    </p>
+
+    <p>
+        ✉️
+        <a href="mailto:eleyafatima756@gmail.com">
+            eleyafatima756@gmail.com
+        </a>
+    </p>
+
+    <p>
+        💬
+        <a href="https://wa.me/923163594588"
+           target="_blank" rel="noopener">
+            Chat With Us on WhatsApp
+        </a>
+    </p>
+
+    <br>
+
+    <a href="#home" class="btn">Back To Home</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 Raelya Cafe. All Rights Reserved.</p>
+    <p>Made With Love ♡</p>
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// WHATSAPP BUSINESS NUMBER
+// Pakistan number with country code 92
+
+const cafeWhatsApp = "923163594588";
+
+
+// ALL PRODUCTS
+
+const products = [
+
+    // CAKES
+
+    {
+        name: "Chocolate Cake",
+        category: "cake",
+        price: 850,
+        description: "Rich and creamy chocolate delight.",
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600"
+    },
+    {
+        name: "Red Velvet Cake",
+        category: "cake",
+        price: 950,
+        description: "Soft red velvet with cream cheese.",
+        image: "https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?w=600"
+    },
+    {
+        name: "Cheesecake",
+        category: "cake",
+        price: 750,
+        description: "Smooth and creamy cheesecake.",
+        image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600"
+    },
+    {
+        name: "Brownie Cake",
+        category: "cake",
+        price: 650,
+        description: "Chocolate brownie with rich flavour.",
+        image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600"
+    },
+    {
+        name: "Strawberry Cake",
+        category: "cake",
+        price: 900,
+        description: "Fresh strawberry cream cake.",
+        image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600"
+    },
+    {
+        name: "Black Forest Cake",
+        category: "cake",
+        price: 1000,
+        description: "Chocolate, cream and cherries.",
+        image: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600"
+    },
+
+    // COFFEE
+
+    {
+        name: "Cappuccino",
+        category: "coffee",
+        price: 450,
+        description: "Espresso with creamy milk foam.",
+        image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600"
+    },
+    {
+        name: "Cold Coffee",
+        category: "coffee",
+        price: 500,
+        description: "Chilled coffee with creamy texture.",
+        image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600"
+    },
+    {
+        name: "Cafe Latte",
+        category: "coffee",
+        price: 400,
+        description: "Espresso blended with steamed milk.",
+        image: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=600"
+    },
+    {
+        name: "Americano",
+        category: "coffee",
+        price: 350,
+        description: "Classic espresso with hot water.",
+        image: "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600"
+    },
+    {
+        name: "Mocha",
+        category: "coffee",
+        price: 500,
+        description: "Chocolate and espresso combination.",
+        image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600"
+    },
+    {
+        name: "Caramel Macchiato",
+        category: "coffee",
+        price: 550,
+        description: "Coffee with delicious caramel flavour.",
+        image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600"
+    },
+
+    // MOCKTAILS
+
+    {
+        name: "Blue Lagoon",
+        category: "drink",
+        price: 450,
+        description: "Refreshing blue citrus mocktail.",
+        image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600"
+    },
+    {
+        name: "Mint Mojito",
+        category: "drink",
+        price: 400,
+        description: "Fresh mint, lime and soda.",
+        image: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=600"
+    },
+    {
+        name: "Strawberry Cooler",
+        category: "drink",
+        price: 450,
+        description: "Sweet strawberry refreshing drink.",
+        image: "https://images.unsplash.com/photo-1546173159-315724a31696?w=600"
+    },
+
+    // STARTERS
+
+    {
+        name: "Loaded Fries",
+        category: "starter",
+        price: 550,
+        description: "Crispy fries with cheese sauce.",
+        image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600"
+    },
+    {
+        name: "Chicken Wings",
+        category: "starter",
+        price: 650,
+        description: "Delicious crispy chicken wings.",
+        image: "https://images.unsplash.com/photo-1562967914-608f82629710?w=600"
+    },
+    {
+        name: "Chicken Nuggets",
+        category: "starter",
+        price: 500,
+        description: "Golden crispy chicken bites.",
+        image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=600"
+    },
+
+    // MAIN COURSE
+
+    {
+        name: "Alfredo Pasta",
+        category: "main",
+        price: 850,
+        description: "Creamy white sauce pasta.",
+        image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600"
+    },
+    {
+        name: "Cheese Pizza",
+        category: "main",
+        price: 1100,
+        description: "Cheesy pizza with fresh toppings.",
+        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600"
+    },
+    {
+        name: "Classic Burger",
+        category: "main",
+        price: 650,
+        description: "Juicy burger with fresh vegetables.",
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
+    },
+
+    // DESSERTS
+
+    {
+        name: "Ice Cream",
+        category: "dessert",
+        price: 350,
+        description: "Delicious assorted ice cream.",
+        image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600"
+    },
+    {
+        name: "Chocolate Waffle",
+        category: "dessert",
+        price: 600,
+        description: "Warm waffle with chocolate topping.",
+        image: "https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=600"
+    },
+    {
+        name: "Chocolate Brownie",
+        category: "dessert",
+        price: 450,
+        description: "Soft brownie with chocolate sauce.",
+        image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600"
+    }
+
+];
+
+
+// DISPLAY PRODUCTS
+
+function displayProducts(category, containerId) {
+
+    const container = document.getElementById(containerId);
+
+    const filtered = products.filter(
+        product => product.category === category
+    );
+
+    container.innerHTML = filtered.map(product => {
+
+        const index = products.indexOf(product);
+
+        return `
+            <div class="menu-card">
+
+                <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='https://placehold.co/600x400/f5ebe0/68452f?text=Raelya+Cafe';"
+                >
+
+                <div class="card-content">
+
+                    <h3>${product.name}</h3>
+
+                    <p>${product.description}</p>
+
+                    <span class="price">
+                        Rs. ${product.price}
+                    </span>
+
+                    <button
+                        class="order-btn"
+                        onclick="addToCart(${index})"
+                    >
+                        Add To Cart +
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+
+// DISPLAY ALL CATEGORIES
+
+displayProducts("cake", "cake-products");
+displayProducts("coffee", "coffee-products");
+displayProducts("drink", "drink-products");
+displayProducts("starter", "starter-products");
+displayProducts("main", "main-products");
+displayProducts("dessert", "dessert-products");
+
+
+// SHOPPING CART
+
+let cart = [];
+
+
+// ADD TO CART
+
+function addToCart(index) {
+
+    const product = products[index];
+
+    const existing = cart.find(
+        item => item.name === product.name
+    );
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            name: product.name,
+            price: product.price,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+
+    alert(
+        product.name + " added to your cart successfully!"
+    );
+
+}
+
+
+// UPDATE CART
+
+function updateCart() {
+
+    const container = document.getElementById("cart-items");
+
+    let total = 0;
+    let count = 0;
+
+    if (cart.length === 0) {
+
+        container.innerHTML = `
+            <p class="empty-cart">
+                Your cart is empty. Add something delicious!
+            </p>
+        `;
+
+    } else {
+
+        container.innerHTML = cart.map((item, index) => {
+
+            let subtotal = item.price * item.quantity;
+
+            total += subtotal;
+            count += item.quantity;
+
+            return `
+
+                <div class="cart-item">
+
+                    <div>
+                        <h3>${item.name}</h3>
+                        <p>Rs. ${item.price} each</p>
+                        <strong>Rs. ${subtotal}</strong>
+                    </div>
+
+                    <div class="quantity">
+
+                        <button onclick="changeQty(${index}, -1)">-</button>
+
+                        <span>${item.quantity}</span>
+
+                        <button onclick="changeQty(${index}, 1)">+</button>
+
+                    </div>
+
+                    <button
+                        class="remove"
+                        onclick="removeItem(${index})"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+            `;
+
+        }).join("");
+
+    }
+
+    document.getElementById("total").innerText =
+        total.toLocaleString("en-PK");
+
+    document.getElementById("cart-count").innerText = count;
+
+}
+
+
+// CHANGE QUANTITY
+
+function changeQty(index, amount) {
+
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    updateCart();
+
+}
+
+
+// REMOVE ITEM
+
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    updateCart();
+
+}
+
+
+// CHECKOUT
+
+function checkout() {
+
+    if (cart.length === 0) {
+        alert("Please add products to your cart first!");
+        return;
+    }
+
+    document.getElementById("success").style.display = "none";
+
+    document.getElementById("checkout-form").style.display = "block";
+
+    document.getElementById("checkout-form").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+// PLACE ORDER AND PREPARE WHATSAPP MESSAGE
+
+function placeOrder(event) {
+
+    event.preventDefault();
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    const name =
+        document.getElementById("customer").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const address =
+        document.getElementById("address").value.trim();
+
+    if (!name || !phone || !address) {
+        alert("Please complete all customer details.");
+        return;
+    }
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    const orderID =
+        "RAE" + Date.now().toString().slice(-7);
+
+    // BUILD ORDER DETAILS
+
+    let orderMessage =
+        "NEW ORDER - RAELYA CAFE\n\n";
+
+    orderMessage += "Order ID: " + orderID + "\n";
+    orderMessage += "Customer: " + name + "\n";
+    orderMessage += "Phone: " + phone + "\n";
+    orderMessage += "Address: " + address + "\n\n";
+
+    orderMessage += "ORDER ITEMS:\n";
+
+    cart.forEach(item => {
+
+        orderMessage +=
+            item.name +
+            " x " + item.quantity +
+            " = Rs. " +
+            (item.price * item.quantity) +
+            "\n";
+
+    });
+
+    orderMessage +=
+        "\nTOTAL BILL: Rs. " + total + "\n";
+
+    orderMessage +=
+        "\nThank you for choosing Raelya Cafe!";
+
+    // CREATE WHATSAPP LINK
+
+    const whatsappURL =
+        "https://wa.me/" +
+        cafeWhatsApp +
+        "?text=" +
+        encodeURIComponent(orderMessage);
+
+    // SHOW ORDER SUMMARY
+
+    document.getElementById("checkout-form").style.display = "none";
+
+    document.getElementById("success").style.display = "block";
+
+    document.getElementById("customer-message").innerText =
+        "Thank you, " + name + "! Your order details are ready.";
+
+    document.getElementById("order-number").innerText =
+        "Order ID: " + orderID;
+
+    document.getElementById("order-details").innerText =
+        "Total Bill: Rs. " + total.toLocaleString("en-PK");
+
+    // SET WHATSAPP BUTTON
+
+    const whatsappButton =
+        document.getElementById("whatsapp-order");
+
+    whatsappButton.href = whatsappURL;
+
+    document.getElementById("success").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    // DEMO ALERT
+
+    alert(
+        "ORDER DETAILS READY!\n\n" +
+        "Customer: " + name + "\n" +
+        "Order ID: " + orderID + "\n" +
+        "Total Bill: Rs. " + total + "\n\n" +
+        "Now press the WhatsApp button and SEND your order to Raelya Cafe."
+    );
+
+    // Keep cart until customer sends the WhatsApp message.
+}
+
+
+// CONTINUE SHOPPING
+
+function newOrder() {
+
+    document.getElementById("success").style.display = "none";
+
+    document.getElementById("checkout-form").style.display = "none";
+
+    document.querySelector("#checkout-form form").reset();
+
+    cart = [];
+
+    updateCart();
+
+    document.getElementById("home").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+// INITIAL CART
+
+updateCart();
+
+</script>
+
+</body>
+</html>
